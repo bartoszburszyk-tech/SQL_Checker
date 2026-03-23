@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sql_checker.sqlchecker.MainController"
+      spacing="0" style="-fx-background-color: #0d1117;">
+
+    <!-- Toolbar -->
+    <HBox styleClass="toolbar" alignment="CENTER_LEFT">
+        <Circle radius="6" fill="#238636"/>
+        <Label text="SQL Formatter" style="-fx-text-fill: #c9d1d9; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 16 0 8;"/>
+        <Separator orientation="VERTICAL" style="-fx-pref-height: 20; -fx-background-color: #30363d;"/>
+        <HBox spacing="6" style="-fx-padding: 0 0 0 12;">
+            <Button fx:id="formatButton" text="Format SQL" onAction="#onFormat" styleClass="btn-primary"/>
+            <Button fx:id="validateButton" text="Validate SQL" onAction="#onValidate" styleClass="btn-secondary"/>
+            <Button fx:id="saveButton" text="Save to file" onAction="#onSave" styleClass="btn-secondary"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" text="Ready" styleClass="status-neutral"/>
+    </HBox>
+
+    <!-- Editor panels -->
+    <HBox VBox.vgrow="ALWAYS">
+
+        <!-- Input -->
+        <VBox HBox.hgrow="ALWAYS" style="-fx-border-color: #30363d; -fx-border-width: 0 1 0 0;">
+            <HBox styleClass="panel-header" alignment="CENTER_LEFT">
+                <Label text="INPUT" styleClass="section-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="clearButton" text="clear" onAction="#onClear" styleClass="btn-ghost"/>
+            </HBox>
+            <TextArea fx:id="inputArea" VBox.vgrow="ALWAYS"
+                      promptText="-- paste your SQL here&#10;SELECT * FROM users WHERE id = 1"/>
+        </VBox>
+
+        <!-- Output -->
+        <VBox HBox.hgrow="ALWAYS">
+            <HBox styleClass="panel-header" alignment="CENTER_LEFT">
+                <Label text="OUTPUT" styleClass="section-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="copyButton" text="copy" onAction="#onCopy" styleClass="btn-ghost"/>
+            </HBox>
+            <TextArea fx:id="outputArea" VBox.vgrow="ALWAYS"
+                      promptText="-- formatted SQL will appear here"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- Diagnostics -->
+    <VBox style="-fx-border-color: #30363d; -fx-border-width: 1 0 0 0;" prefHeight="110">
+        <HBox styleClass="panel-header" alignment="CENTER_LEFT">
+            <Label text="DIAGNOSTICS" styleClass="section-label"/>
+        </HBox>
+        <TextArea fx:id="errorArea" VBox.vgrow="ALWAYS" promptText="No diagnostics."/>
+    </VBox>
+
+</VBox>
